@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muhammad Noman Sattar</title>
+<meta name="description" content="Muhammad Noman Sattar, MSc student in Mechanical Engineering at UFOP, Brazil. Computational fluid dynamics, heat transfer and physics-informed neural networks.">
+<meta property="og:title" content="Muhammad Noman Sattar">
+<meta property="og:description" content="Computational fluid dynamics, heat transfer and physics-informed neural networks.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%230d5c63'/%3E%3Cpath d='M5 19c5-9 9-9 11-3s6 6 11-3' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top wrap">
+  <a class="home" href="#main">M. Noman Sattar</a>
+  <nav aria-label="Main">
+    <a href="#research">Research</a>
+    <a href="#studies">Studies</a>
+    <a href="#background">Background</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="name">
+    <canvas id="flow" role="img" aria-label="Live simulation of fluid flowing past a cylinder. Vortices peel off alternately above and below it."></canvas>
+    <div class="wrap flow-note">
+      <p>Flow past a cylinder at Reynolds number 110, solved in your browser as you watch. Teal and plum spin in opposite directions. Click or tap the flow to move the cylinder.</p>
+      <button id="flow-toggle" type="button">Pause</button>
+    </div>
+    <div class="wrap intro">
+      <h1 id="name">Muhammad Noman Sattar</h1>
+      <img class="portrait" src="portrait.jpg" width="880" height="1100" alt="Portrait of Muhammad Noman Sattar">
+      <div>
+        <p class="lead">I study how fluids and heat move, using numerical methods and neural networks.</p>
+        <p>I am an MSc student in Mechanical Engineering at the Federal University of Ouro Preto (UFOP), Brazil. I came to engineering from mathematics, and I work on computational fluid dynamics, heat transfer and physics-informed neural networks.</p>
+        <p><a class="button" href="https://github.com/MuhammadNomanSattar">See my GitHub</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="research" class="wrap block">
+    <h2>Research</h2>
+    <div class="entries">
+      <p class="section-intro">I am currently working on four articles. None of them is published yet, so this is only a short introduction to each.</p>
+      <article>
+        <h3>Physics-informed multi-objective optimisation of compact automotive radiators: coolant-tube geometry, air-side pressure drop and CFD verification</h3>
+        <p class="status">With four co-authors at UFOP</p>
+        <p>How to design car radiators that need less power and less aluminium, combining a thermal model, optimisation, a physics-informed neural network and CFD.</p>
+      </article>
+      <article>
+        <h3>Flow-Induced Thermal Instability in a Stenosed Artery</h3>
+        <p class="status">Single author</p>
+        <p>How blood flow through a narrowed artery affects the heating of tissue in nanoparticle-based thermal therapies.</p>
+      </article>
+      <article>
+        <h3>Probabilistic Temperature Forecasting for Ouro Preto with a Decomposition-Informed Transformer</h3>
+        <p class="status">Single author, UFOP</p>
+        <p>Forecasting the temperature of Ouro Preto up to three days ahead with a neural network that also says how uncertain each forecast is.</p>
+      </article>
+      <article>
+        <h3>A Logarithmic Intuitionistic Fuzzy Generator for Sand-Dust Image Enhancement with Entropy-Driven Adaptive Optimization</h3>
+        <p class="status">Collaborative work</p>
+        <p>Restoring the colour and contrast of images taken in sand and dust, using fuzzy set theory.</p>
+      </article>
+      <article>
+        <h3>Where I want to go next</h3>
+        <p>The stability of multiphase flow in pipeline and riser systems: computing steady states, classifying their stability, and mapping where smooth operation gives way to severe slugging.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="studies" class="studies">
+    <div class="wrap block">
+      <h2>Numerical studies at UFES</h2>
+      <p class="section-intro">Three studies from my postgraduate work in mathematics at the Federal University of Espírito Santo, each written in Python and checked against theory or a known solution.</p>
+
+      <article class="study">
+        <div>
+          <h3>A stochastic system under periodic forcing</h3>
+          <p>A temperature anomaly coupled to a climate-impact index, with noise that grows with the state. Raise the noise and watch the paths leave the noise-free response.</p>
+          <p>My Euler–Maruyama implementation converged with a measured strong order of about 0.53, against a theoretical 0.5.</p>
+          <div class="controls">
+            <label for="beta">Noise intensity <output id="beta-out" for="beta">0.30</output></label>
+            <input id="beta" type="range" min="0" max="0.9" step="0.05" value="0.3">
+            <button id="redraw" type="button">Draw new paths</button>
+          </div>
+        </div>
+        <figure>
+          <canvas id="sde" role="img" aria-label="Twelve random temperature paths around the noise-free response, over 20 time units."></canvas>
+          <figcaption>Temperature anomaly over 20 time units. The dark line has no noise. Calculated here with the parameters of the original study.</figcaption>
+        </figure>
+      </article>
+
+      <article class="study">
+        <div>
+          <h3>Five ways to solve one linear system</h3>
+          <p>Discretising the Poisson equation on a 31 by 31 grid gives 961 unknowns. I compared five iterative methods on it, all stopped at a relative residual of 10<sup>−8</sup>.</p>
+          <p>Conjugate Gradient needed 91 iterations where Jacobi needed 3,246. Systems like this one sit inside the pressure step of incompressible-flow solvers.</p>
+        </div>
+        <figure>
+          <table class="bars">
+            <caption>Iterations to converge</caption>
+            <tbody>
+              <tr class="best"><th scope="row">Conjugate Gradient</th><td><span style="--v:91"></span>91</td></tr>
+              <tr><th scope="row">SOR (ω = 1.5)</th><td><span style="--v:306"></span>306</td></tr>
+              <tr><th scope="row">Gauss–Seidel</th><td><span style="--v:958"></span>958</td></tr>
+              <tr><th scope="row">Steepest Descent</th><td><span style="--v:2016"></span>2,016</td></tr>
+              <tr><th scope="row">Jacobi</th><td><span style="--v:3246"></span>3,246</td></tr>
+            </tbody>
+          </table>
+        </figure>
+      </article>
+
+      <article class="study">
+        <div>
+          <h3>Verifying a Poisson solver</h3>
+          <p>A five-point finite-difference scheme with sparse LU factorisation, tested on a manufactured solution. Each time the grid spacing halves, the error should fall by a factor of four.</p>
+          <p>It does. From 49 to 16,129 unknowns, the observed order of accuracy settles at 2.000.</p>
+        </div>
+        <figure>
+          <table class="data">
+            <caption>Error under grid refinement</caption>
+            <thead><tr><th scope="col">Unknowns</th><th scope="col">L<sub>2</sub> error</th><th scope="col">Order</th></tr></thead>
+            <tbody>
+              <tr><td>49</td><td>6.475 × 10<sup>−3</sup></td><td></td></tr>
+              <tr><td>225</td><td>1.610 × 10<sup>−3</sup></td><td>2.008</td></tr>
+              <tr><td>961</td><td>4.018 × 10<sup>−4</sup></td><td>2.002</td></tr>
+              <tr><td>3,969</td><td>1.004 × 10<sup>−4</sup></td><td>2.001</td></tr>
+              <tr><td>16,129</td><td>2.510 × 10<sup>−5</sup></td><td>2.000</td></tr>
+            </tbody>
+          </table>
+        </figure>
+      </article>
+    </div>
+  </section>
+
+  <section id="background" class="wrap block">
+    <h2>Background</h2>
+    <div class="background">
+      <div>
+        <h3>Education</h3>
+        <ul class="plain">
+          <li><strong>MSc in Mechanical Engineering</strong>, 2026 to present<br>Federal University of Ouro Preto (UFOP), Brazil</li>
+          <li><strong>Postgraduate studies in Mathematics</strong>, March 2025 to June 2026<br>Federal University of Espírito Santo (UFES), Brazil</li>
+          <li><strong>BSc in Mathematics</strong>, 2018 to 2022<br>International Islamic University Islamabad, Pakistan</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Methods and tools</h3>
+        <dl>
+          <dt>Programming</dt><dd>Python, NumPy, SciPy, Matplotlib, MATLAB, Mathematica, LaTeX</dd>
+          <dt>Machine learning</dt><dd>PyTorch, physics-informed neural networks, Transformers for time series, multi-objective optimisation (NSGA-II)</dd>
+          <dt>Fluid dynamics</dt><dd>OpenFOAM, SimScale</dd>
+          <dt>Numerical methods</dt><dd>Finite differences, sparse and iterative solvers, stochastic integration, verification and convergence studies</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <p>I am happy to talk about research, collaboration and doctoral opportunities. You can reach me by email, by phone or on <a href="https://www.linkedin.com/in/nomansattar786/" rel="me">LinkedIn</a>. My code is on <a href="https://github.com/MuhammadNomanSattar" rel="me">GitHub</a>, and my academic record is on <a href="https://orcid.org/0009-0002-8614-7718" rel="me">ORCID</a>.</p>
+    <dl class="reach">
+      <div><dt>University email</dt><dd><a href="mailto:muhammad.sattar@aluno.ufop.edu.br">muhammad.sattar@aluno.ufop.edu.br</a></dd></div>
+      <div><dt>Personal email</dt><dd><a href="mailto:sattarnoman13@gmail.com">sattarnoman13@gmail.com</a></dd></div>
+      <div><dt>Phone, Brazil</dt><dd><a href="tel:+5527997517001">+55 27 99751-7001</a></dd></div>
+      <div><dt>Phone, Pakistan</dt><dd><a href="tel:+923155277745">+92 315 5277745</a></dd></div>
+    </dl>
+    <p class="small">ORCID iD: <a href="https://orcid.org/0009-0002-8614-7718">0009-0002-8614-7718</a></p>
+    <p class="small">Muhammad Noman Sattar, Ouro Preto, Brazil</p>
+  </div>
+</footer>
+
+<script src="js/flow-state.js"></script>
+<script src="js/flow.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

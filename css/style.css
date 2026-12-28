@@ -1,0 +1,109 @@
+@font-face { font-family: Alegreya; src: url(../fonts/alegreya.woff2) format("woff2"); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: "Alegreya Sans"; src: url(../fonts/alegreya-sans-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Alegreya Sans"; src: url(../fonts/alegreya-sans-500.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Alegreya Sans"; src: url(../fonts/alegreya-sans-700.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+
+:root {
+  --mist: #f1f5f6;
+  --tint: #e2ebec;
+  --ink: #142c33;
+  --soft: #48616a;
+  --teal: #0d5c63;
+  --plum: #8a2f5f;
+  --gutter: clamp(1.25rem, 5vw, 4rem);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--mist); color: var(--ink); font: 400 1.1875rem/1.55 "Alegreya Sans", "Gill Sans", sans-serif; }
+h1, h2, h3 { font-family: Alegreya, Georgia, serif; font-weight: 500; line-height: 1.1; margin: 0; text-wrap: balance; }
+h2 { font-size: clamp(2rem, 1.5rem + 2vw, 2.9rem); letter-spacing: -.01em; }
+h3 { font-size: 1.6rem; line-height: 1.2; }
+p { margin: 0 0 1em; max-width: 62ch; }
+a { color: var(--teal); text-underline-offset: .18em; text-decoration-thickness: 1px; }
+a:hover { color: var(--plum); }
+:focus-visible { outline: 3px solid var(--plum); outline-offset: 3px; }
+sup, sub { line-height: 0; font-size: .72em; }
+.wrap { width: 100%; max-width: 78rem; margin-inline: auto; padding-inline: var(--gutter); }
+.block { padding-block: clamp(4rem, 9vw, 7rem); }
+.skip { position: absolute; left: -99rem; }
+.skip:focus { left: 1rem; top: 1rem; background: #fff; padding: .5rem 1rem; z-index: 2; }
+
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .25rem 2rem; padding-block: 1.1rem; }
+.home { font: 500 1.3rem Alegreya, Georgia, serif; color: var(--ink); text-decoration: none; }
+nav { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+nav a { color: var(--ink); text-decoration: none; padding-block: .3rem; }
+nav a:hover { text-decoration: underline; }
+
+#flow { display: block; width: 100%; height: clamp(230px, 31vw, 46vh); background: var(--tint); cursor: crosshair; }
+.flow-note { display: flex; justify-content: space-between; align-items: start; gap: 1.5rem; padding-top: .8rem; color: var(--soft); font-size: 1rem; line-height: 1.4; }
+.flow-note p { margin: 0; max-width: 80ch; }
+button, .button { font: 500 1.05rem/1.2 "Alegreya Sans", sans-serif; color: var(--teal); background: none; border: 1px solid currentColor; border-radius: 4px; padding: .6rem 1rem; cursor: pointer; }
+button { flex: none; }
+button:hover { background: var(--teal); color: #fff; }
+.button { display: inline-block; background: var(--teal); border-color: var(--teal); color: #fff; text-decoration: none; margin-top: .4rem; }
+.button:hover { background: var(--plum); border-color: var(--plum); color: #fff; }
+.intro { display: grid; grid-template: "name photo" auto "text photo" 1fr / 1fr clamp(16rem, 32vw, 25rem); gap: 2rem clamp(2rem, 6vw, 6rem); padding-block: clamp(2.5rem, 5vw, 4.5rem) clamp(1rem, 3vw, 2rem); }
+h1 { font-size: clamp(3rem, 1.6rem + 5.4vw, 6rem); line-height: .95; letter-spacing: -.025em; }
+h1 { grid-area: name; }
+.portrait { grid-area: photo; display: block; width: 100%; height: auto; border-radius: 4px; }
+.lead { font: 400 1.6rem/1.3 Alegreya, Georgia, serif; }
+
+#research { display: grid; grid-template-columns: 1fr 2.4fr; gap: 2.5rem clamp(2rem, 6vw, 6rem); }
+.entries { display: grid; gap: 3.25rem; }
+.entries p:last-child { margin-bottom: 0; }
+.entries h3 + p:not(.status) { margin-top: .6rem; }
+.status { color: var(--plum); font-weight: 500; margin: .3rem 0 .7rem; }
+
+.studies h2 + .section-intro { margin-top: 1rem; }
+.studies { background: var(--tint); }
+.section-intro { margin: 0; font-size: 1.3rem; line-height: 1.45; }
+.study { display: grid; grid-template-columns: 1fr 1.35fr; gap: 1.5rem clamp(2rem, 6vw, 5rem); margin-top: clamp(3.5rem, 7vw, 5.5rem); align-items: center; }
+.study h3 { margin-bottom: .8rem; }
+figure { margin: 0; min-width: 0; }
+figcaption, caption { color: var(--soft); font-size: 1rem; line-height: 1.4; }
+figcaption { margin-top: .6rem; }
+caption { text-align: left; padding-bottom: .6rem; }
+#sde { display: block; width: 100%; height: 320px; }
+.controls { display: grid; gap: .7rem; justify-items: start; margin-top: 1.5rem; }
+.controls label { font-weight: 500; }
+output { font-variant-numeric: tabular-nums; color: var(--plum); font-weight: 700; margin-left: .3rem; }
+input[type=range] { width: min(100%, 20rem); height: 1.75rem; accent-color: var(--plum); margin: 0; }
+
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums lining-nums; }
+.bars th { font-weight: 400; text-align: left; width: 10.5rem; padding: .4rem 1rem .4rem 0; }
+.bars td { white-space: nowrap; padding: .4rem 0; }
+.bars span { display: inline-block; vertical-align: middle; height: 1.3rem; width: calc((100% - 4rem) * var(--v) / 3246); background: #7fa3a8; margin-right: .6rem; }
+.bars .best th, .bars .best td { font-weight: 700; }
+.bars .best span { background: var(--plum); }
+.data th, .data td { text-align: right; padding: .5rem 0; }
+.data th:first-child, .data td:first-child { text-align: left; }
+.data th { font-weight: 500; border-bottom: 1px solid var(--soft); }
+
+.background { display: grid; grid-template-columns: 1fr 1.2fr; gap: 3rem clamp(2rem, 6vw, 6rem); margin-top: 2.5rem; }
+.background h3 { margin-bottom: 1.2rem; }
+.plain { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.3rem; }
+strong, dt { font-weight: 700; }
+dl { margin: 0; }
+dd { margin: 0 0 1rem; }
+
+footer { background: var(--teal); color: #fff; padding-block: clamp(3rem, 7vw, 5rem); }
+footer p { font-size: 1.3rem; margin-top: 1rem; }
+footer a, footer a:hover { color: #fff; }
+footer :focus-visible { outline-color: #fff; }
+footer .small { font-size: 1rem; margin: 1rem 0 0; }
+
+.reach { display: grid; grid-template-columns: repeat(2, max-content); gap: 1.2rem 3.5rem; margin: 1.5rem 0 2rem; font-size: 1.3rem; }
+.reach dt { font-size: 1rem; font-weight: 500; }
+.reach dd { margin: 0; font-variant-numeric: lining-nums; }
+
+@media (max-width: 52rem) {
+  #research, .study, .background { grid-template-columns: 1fr; }
+  .intro { grid-template: "name" "photo" "text" / 1fr; }
+  .portrait { max-width: 22rem; }
+  .reach { grid-template-columns: 1fr; }
+  nav { gap: 0 1.1rem; font-size: 1.1rem; }
+  .flow-note { flex-direction: column; gap: .8rem; }
+  .bars th { width: 8.5rem; padding-right: .6rem; line-height: 1.2; }
+  #sde { height: 250px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
