@@ -52,7 +52,7 @@ h1 { grid-area: name; }
 .entries { display: grid; gap: 3.25rem; }
 .entries p:last-child { margin-bottom: 0; }
 .entries h3 + p:not(.status) { margin-top: .6rem; }
-.status { color: var(--plum); font-weight: 500; margin: .3rem 0 .7rem; }
+.status { color: var(--plum); font-weight: 500; line-height: 1.4; margin: .3rem 0 .7rem; }
 
 .studies h2 + .section-intro { margin-top: 1rem; }
 .studies { background: var(--tint); }
