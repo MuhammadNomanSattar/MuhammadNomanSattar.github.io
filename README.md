@@ -21,3 +21,5 @@ To add an entry, copy a whole block from `<article>` to `</article>`, paste it b
 To change the photo, upload a new picture with the same name, `portrait.jpg`.
 
 To undo a mistake, open the file's **History**, open the last good version and copy its text back.
+
+If you change a file in `css/` or `js/`, also raise the number after `?v=` in `index.html`, so browsers load the new file at once.
