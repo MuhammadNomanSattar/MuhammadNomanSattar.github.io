@@ -82,6 +82,7 @@ table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nu
 .background { display: grid; grid-template-columns: 1fr 1.2fr; gap: 3rem clamp(2rem, 6vw, 6rem); margin-top: 2.5rem; }
 .background h3 { margin-bottom: 1.2rem; }
 .plain { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.3rem; }
+#courses .plain { gap: .55rem; }
 strong, dt { font-weight: 700; }
 dl { margin: 0; }
 dd { margin: 0 0 1rem; }
@@ -101,7 +102,7 @@ footer .small { font-size: 1rem; margin: 1rem 0 0; }
   .intro { grid-template: "name" "photo" "text" / 1fr; }
   .portrait { max-width: 22rem; }
   .reach { grid-template-columns: 1fr; }
-  nav { gap: 0 1.1rem; font-size: 1.1rem; }
+  nav { gap: 0 .7rem; font-size: 1rem; }
   .flow-note { flex-direction: column; gap: .8rem; }
   .bars th { width: 8.5rem; padding-right: .6rem; line-height: 1.2; }
   #sde { height: 250px; }
