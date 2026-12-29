@@ -125,13 +125,13 @@ footer .small { font-size: 1rem; margin: 1rem 0 0; }
 
 .reach { display: grid; grid-template-columns: repeat(2, max-content); gap: 1.2rem 3.5rem; margin: 1.5rem 0 2rem; font-size: 1.3rem; }
 .reach dt { font-size: 1rem; font-weight: 500; }
-.reach dd { margin: 0; font-variant-numeric: lining-nums; }
+.reach dd { margin: 0; min-width: 0; overflow-wrap: anywhere; font-variant-numeric: lining-nums; }
 
 @media (max-width: 52rem) {
   #research, #talks, .study, .background { grid-template-columns: 1fr; }
   .intro { grid-template-columns: 1fr; }
   .portrait { max-width: 22rem; }
-  .reach { grid-template-columns: 1fr; }
+  .reach { grid-template-columns: minmax(0, 1fr); }
   nav { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 0 1.8rem; font-size: 1.1rem; }
   .flow-note { flex-direction: column; gap: .8rem; }
   .bars th { width: 8.5rem; padding-right: .6rem; line-height: 1.2; }
