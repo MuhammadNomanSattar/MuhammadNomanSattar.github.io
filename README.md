@@ -5,7 +5,7 @@ Source of [muhammadnomansattar.github.io](https://muhammadnomansattar.github.io)
 - `index.html`: home page, with the introduction and contact details
 - `research.html`, `studies.html`, `talks.html`, `courses.html`, `background.html`, `photos.html`: one page each
 - `css/style.css`: type, layout and colours (colours are at the top)
-- `js/flow.js`: lattice Boltzmann solver for the flow at the top of the page
+- `js/flow.js`: lattice Boltzmann solver for the flow on the Studies page
 - `js/flow-state.js`: developed flow field that the solver starts from
 - `js/main.js`: drawing, controls and the stochastic model
 - `fonts/`: Alegreya and Alegreya Sans, SIL Open Font License
@@ -21,7 +21,7 @@ To add an entry, copy a whole block from `<article>` to `</article>`, paste it b
 
 To add a conference photo, upload it to a folder named `photos`, then follow the note inside `photos.html`.
 
-To change the portrait, upload a new picture with the same name, `portrait.jpg`.
+To change the portrait or the wide cover picture, upload a new one with the same name, `portrait.jpg` or `cover.jpg`. The current cover is a [free photo from Pexels](https://www.pexels.com/photo/picturesque-view-of-ouro-preto-brazil-31038107/).
 
 To undo a mistake, open the file's **History**, open the last good version and copy its text back.
 
