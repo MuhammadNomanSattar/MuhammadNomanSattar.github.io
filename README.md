@@ -3,7 +3,7 @@
 Source of [muhammadnomansattar.github.io](https://muhammadnomansattar.github.io), the personal website of Muhammad Noman Sattar. Plain HTML, CSS and JavaScript, with no build step: open `index.html` in a browser.
 
 - `index.html`: home page, with the introduction and contact details
-- `research.html`, `studies.html`, `talks.html`, `courses.html`, `background.html`, `photos.html`: one page each
+- `research.html`, `studies.html`, `collaborators.html`, `talks.html`, `courses.html`, `background.html`, `photos.html`: one page each
 - `css/style.css`: type, layout and colours (colours are at the top)
 - `js/flow.js`: lattice Boltzmann solver for the flow on the Studies page
 - `js/flow-state.js`: developed flow field that the solver starts from
@@ -18,6 +18,8 @@ Source of [muhammadnomansattar.github.io](https://muhammadnomansattar.github.io)
 4. Press **Commit changes**. The website updates in about a minute.
 
 To add an entry, copy a whole block from `<article>` to `</article>`, paste it below the last one and change the words. A course is one line: `<li>Course name</li>`. The Talks page has an empty block ready to copy.
+
+To connect a Google Form, open `collaborators.html`, find the note `GOOGLE FORM` and follow it.
 
 To add a conference photo, upload it to a folder named `photos`, then follow the note inside `photos.html`.
 
