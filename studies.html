@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Numerical studies | Muhammad Noman Sattar</title>
+<meta name="description" content="Numerical studies in stochastic systems and linear solvers by Muhammad Noman Sattar.">
+<meta property="og:title" content="Numerical studies | Muhammad Noman Sattar">
+<meta property="og:description" content="Numerical studies in stochastic systems and linear solvers by Muhammad Noman Sattar.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%230d5c63'/%3E%3Cpath d='M5 19c5-9 9-9 11-3s6 6 11-3' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css?v=4">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top wrap">
+  <a class="home" href="./">M. Noman Sattar</a>
+  <nav aria-label="Main">
+    <a href="./">Home</a>
+    <a href="research.html">Research</a>
+    <a href="studies.html" aria-current="page">Studies</a>
+    <a href="talks.html">Talks</a>
+    <a href="courses.html">Courses</a>
+    <a href="background.html">Background</a>
+    <a href="photos.html">Photos</a>
+    <a href="./#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section id="studies" class="studies">
+    <div class="wrap block">
+      <h1>Numerical studies at UFES</h1>
+      <p class="section-intro">Three studies from my postgraduate work in mathematics at the Federal University of Espírito Santo, each written in Python and checked against theory or a known solution.</p>
+
+      <article class="study">
+        <div>
+          <h2>A stochastic system under periodic forcing</h2>
+          <p>A temperature anomaly coupled to a climate-impact index, with noise that grows with the state. Raise the noise and watch the paths leave the noise-free response.</p>
+          <p>My Euler–Maruyama implementation converged with a measured strong order of about 0.53, against a theoretical 0.5.</p>
+          <div class="controls">
+            <label for="beta">Noise intensity <output id="beta-out" for="beta">0.30</output></label>
+            <input id="beta" type="range" min="0" max="0.9" step="0.05" value="0.3">
+            <button id="redraw" type="button">Draw new paths</button>
+          </div>
+        </div>
+        <figure>
+          <canvas id="sde" role="img" aria-label="Twelve random temperature paths around the noise-free response, over 20 time units."></canvas>
+          <figcaption>Temperature anomaly over 20 time units. The dark line has no noise. Calculated here with the parameters of the original study.</figcaption>
+        </figure>
+      </article>
+
+      <article class="study">
+        <div>
+          <h2>Five ways to solve one linear system</h2>
+          <p>Discretising the Poisson equation on a 31 by 31 grid gives 961 unknowns. I compared five iterative methods on it, all stopped at a relative residual of 10<sup>−8</sup>.</p>
+          <p>Conjugate Gradient needed 91 iterations where Jacobi needed 3,246. Systems like this one sit inside the pressure step of incompressible-flow solvers.</p>
+        </div>
+        <figure>
+          <table class="bars">
+            <caption>Iterations to converge</caption>
+            <tbody>
+              <tr class="best"><th scope="row">Conjugate Gradient</th><td><span style="--v:91"></span>91</td></tr>
+              <tr><th scope="row">SOR (ω = 1.5)</th><td><span style="--v:306"></span>306</td></tr>
+              <tr><th scope="row">Gauss–Seidel</th><td><span style="--v:958"></span>958</td></tr>
+              <tr><th scope="row">Steepest Descent</th><td><span style="--v:2016"></span>2,016</td></tr>
+              <tr><th scope="row">Jacobi</th><td><span style="--v:3246"></span>3,246</td></tr>
+            </tbody>
+          </table>
+        </figure>
+      </article>
+
+      <article class="study">
+        <div>
+          <h2>Verifying a Poisson solver</h2>
+          <p>A five-point finite-difference scheme with sparse LU factorisation, tested on a manufactured solution. Each time the grid spacing halves, the error should fall by a factor of four.</p>
+          <p>It does. From 49 to 16,129 unknowns, the observed order of accuracy settles at 2.000.</p>
+        </div>
+        <figure>
+          <table class="data">
+            <caption>Error under grid refinement</caption>
+            <thead><tr><th scope="col">Unknowns</th><th scope="col">L<sub>2</sub> error</th><th scope="col">Order</th></tr></thead>
+            <tbody>
+              <tr><td>49</td><td>6.475 × 10<sup>−3</sup></td><td></td></tr>
+              <tr><td>225</td><td>1.610 × 10<sup>−3</sup></td><td>2.008</td></tr>
+              <tr><td>961</td><td>4.018 × 10<sup>−4</sup></td><td>2.002</td></tr>
+              <tr><td>3,969</td><td>1.004 × 10<sup>−4</sup></td><td>2.001</td></tr>
+              <tr><td>16,129</td><td>2.510 × 10<sup>−5</sup></td><td>2.000</td></tr>
+            </tbody>
+          </table>
+        </figure>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer class="end">
+  <div class="wrap">
+    <p>Muhammad Noman Sattar, Ouro Preto, Brazil</p>
+    <p><a href="./#contact">Contact me</a></p>
+  </div>
+</footer>
+
+<script src="js/main.js?v=4"></script>
+</body>
+</html>

@@ -9,6 +9,7 @@ const fit = (canvas) => {
 /* Flow past a cylinder */
 (() => {
   const canvas = document.getElementById('flow'), toggle = document.getElementById('flow-toggle');
+  if (!canvas) return;
   const { W, H, R } = Flow, sim = Flow.create(62, 49);
   const raw = Uint8Array.from(atob(FLOW_STATE), ch => ch.charCodeAt(0));
   const saved = new Int8Array(raw.buffer);
@@ -66,6 +67,7 @@ const fit = (canvas) => {
 /* Stochastic system under periodic forcing, Euler-Maruyama */
 (() => {
   const canvas = document.getElementById('sde'), slider = document.getElementById('beta'), out = document.getElementById('beta-out');
+  if (!canvas) return;
   const a = .5, b = .45, gamma = .4, eta = .35, A = .3, omega = 2 * Math.PI;
   const dt = .01, STEPS = 2000, PATHS = 12, LO = -.5, HI = 1.5;
   let noise;
